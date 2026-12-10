@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172d79">
+  <title>Divine AI — Study Smart, Not Hard</title>
+  <style>
+    :root {
+      --blue: #183788;
+      --blue-dark: #10245f;
+      --purple: #5423a7;
+      --ink: #1c2140;
+      --muted: #687087;
+      --line: #e8eaf2;
+      --paper: #fff;
+      --wash: #f7f8fc;
+      --green: #148253;
+      --red: #bd354b;
+      --shadow: 0 7px 24px rgba(27, 38, 84, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--blue); color: white;
+      box-shadow: 0 3px 14px #0f215344;
+    }
+    .nav {
+      max-width: 1160px; min-height: 68px; margin: auto; padding: 0 22px;
+      display: flex; align-items: center; gap: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.16rem; font-weight: 800; white-space: nowrap; }
+    .brand-mark {
+      width: 35px; height: 35px; display: grid; place-items: center;
+      border-radius: 12px; color: #24205a; background: #d7ceff; font-weight: 900;
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+    .nav-links a { color: #eef1ff; font-size: .94rem; }
+    .nav-links a:hover { color: white; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 0; border-radius: 12px; padding: 11px 17px;
+      cursor: pointer; font-weight: 750; transition: transform .15s, box-shadow .15s, opacity .15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 3px solid #a798ff; outline-offset: 3px;
+    }
+    .btn-primary {
+      color: white; background: linear-gradient(110deg, #5123a3, #762ee2);
+      box-shadow: 0 0 18px #8045f052, 0 7px 20px #4820a52e;
+    }
+    .btn-nav { color: #1c2c69; background: white; padding: 9px 16px; }
+    .btn-light { color: var(--blue); background: white; border: 1px solid var(--line); }
+    .btn-outline { color: var(--purple); background: white; border: 1px solid #d8c9fa; }
+    .btn-small { padding: 8px 12px; font-size: .88rem; border-radius: 9px; }
+    .hero {
+      overflow: hidden; position: relative; color: white;
+      background: radial-gradient(ellipse at 82% 25%, #5d43b8 0, transparent 33%),
+        linear-gradient(125deg, #14295f, #25398c 58%, #352875);
+    }
+    .hero-inner {
+      max-width: 1160px; min-height: 415px; margin: auto; padding: 70px 22px;
+      display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 35px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 7px; color: #ddd6ff;
+      font-size: .82rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+    }
+    h1 { max-width: 650px; margin: 14px 0; font-size: clamp(2.5rem, 6vw, 4.3rem); line-height: 1.05; letter-spacing: -.045em; }
+    .hero p { max-width: 555px; color: #e0e5ff; font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+    .hero-badge {
+      justify-self: center; padding: 22px 26px; border: 1px solid #ffffff3d; border-radius: 22px;
+      background: #ffffff13; box-shadow: 0 0 38px #ad83ff2c; text-align: center;
+      backdrop-filter: blur(7px);
+    }
+    .badge-icon { font-size: 2rem; }
+    .badge-number { display: block; margin-top: 5px; font-size: 1.9rem; font-weight: 850; }
+    .badge-label { color: #e2ddff; }
+    .section { padding: 67px 22px; scroll-margin-top: 78px; }
+    .section-muted { background: var(--wash); }
+    .container { max-width: 1160px; margin: auto; }
+    .section-heading { margin-bottom: 25px; }
+    .section-heading h2 { margin: 0 0 7px; font-size: clamp(1.7rem, 4vw, 2.2rem); letter-spacing: -.03em; }
+    .section-heading p { max-width: 650px; margin: 0; color: var(--muted); }
+    .card {
+      border: 1px solid var(--line); border-radius: 16px; background: white;
+      box-shadow: var(--shadow);
+    }
+    .filter-card { padding: 22px; }
+    .filters { display: grid; grid-template-columns: repeat(3, 1fr) auto; align-items: end; gap: 14px; }
+    label { display: block; margin-bottom: 6px; color: #444b62; font-size: .88rem; font-weight: 700; }
+    input, select, textarea {
+      width: 100%; min-height: 45px; padding: 10px 12px; border: 1px solid #dfe2eb;
+      border-radius: 10px; color: var(--ink); background: white;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .helper { color: var(--muted); font-size: .84rem; }
+    .question-list { display: grid; gap: 16px; margin-top: 20px; }
+    .question-card { padding: 21px; }
+    .question-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .tag {
+      display: inline-flex; padding: 4px 9px; border-radius: 99px; color: #493089;
+      background: #f0ebff; font-size: .77rem; font-weight: 750;
+    }
+    .question-text { margin: 0 0 15px; font-size: 1.05rem; font-weight: 720; }
+    .options { display: grid; gap: 8px; }
+    .option {
+      display: flex; gap: 10px; padding: 10px 12px; border: 1px solid var(--line);
+      border-radius: 10px; cursor: pointer;
+    }
+    .option:hover { background: #faf9ff; border-color: #c9b9f4; }
+    .option input { width: 17px; min-height: auto; margin: 3px 0 0; accent-color: var(--purple); }
+    .question-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .feedback, .ai-result { margin-top: 13px; padding: 12px 14px; border-radius: 10px; }
+    .feedback.correct { color: #116541; background: #e9f8f0; }
+    .feedback.incorrect { color: #9c2c41; background: #fff0f1; }
+    .ai-result { background: #f5f1ff; border: 1px solid #e8dfff; white-space: pre-wrap; }
+    .empty-state { padding: 25px; color: var(--muted); text-align: center; }
+    .news-tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 21px 0; }
+    .search-row { display: flex; flex: 1 1 340px; gap: 9px; }
+    .search-row input { min-width: 0; }
+    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .news-card { padding: 18px; transition: transform .16s, box-shadow .16s; }
+    .news-card:hover { transform: translateY(-2px); box-shadow: 0 11px 28px #1b26521a; }
+    .news-card h3 { margin: 10px 0 5px; font-size: 1.04rem; }
+    .news-card p { margin: 0 0 13px; color: var(--muted); font-size: .91rem; }
+    .news-date { color: #767d91; font-size: .8rem; }
+    .text-link { color: var(--purple); font-weight: 750; font-size: .9rem; }
+    .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .form-card, .stats-card { padding: 22px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .admin-form { display: grid; gap: 14px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+    .stat {
+      padding: 15px 10px; border-radius: 12px; background: #f6f4ff; text-align: center;
+    }
+    .stat strong { display: block; color: var(--purple); font-size: 1.45rem; }
+    .stat span { color: var(--muted); font-size: .8rem; }
+    .login-wrap { max-width: 500px; margin: auto; }
+    .login-card { padding: 25px; }
+    .login-card form { display: grid; gap: 14px; }
+    .login-card h3 { margin: 0 0 4px; font-size: 1.35rem; }
+    .divider { display: flex; align-items: center; gap: 12px; color: #858b9d; font-size: .84rem; }
+    .divider::before, .divider::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+    .welcome { margin: 12px 0 0; color: var(--green); font-weight: 700; }
+    .footer { padding: 27px 22px; color: #dce3ff; background: #142657; text-align: center; font-size: .88rem; }
+    .notice { margin-top: 10px; color: var(--muted); font-size: .82rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) {
+      .nav { min-height: 62px; padding: 0 15px; gap: 12px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: .82rem; }
+      .nav-links .optional { display: none; }
+      .hero-inner { min-height: 0; padding: 53px 20px; grid-template-columns: 1fr; }
+      .hero-badge { justify-self: start; }
+      .filters { grid-template-columns: 1fr 1fr; }
+      .filters .btn { grid-column: 1 / -1; }
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-column { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .brand { font-size: 1rem; }
+      .brand-mark { width: 31px; height: 31px; }
+      .nav { gap: 8px; }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: .77rem; }
+      .btn-nav { padding: 8px 10px; font-size: .83rem; }
+      .section { padding: 49px 16px; }
+      .hero-inner { padding: 45px 17px; }
+      .news-grid { grid-template-columns: 1fr; }
+      .filters, .form-grid { grid-template-columns: 1fr; }
+      .form-grid .full { grid-column: auto; }
+      .search-row { flex-basis: 100%; }
+      .filter-card, .question-card, .form-card, .stats-card, .login-card { padding: 17px; }
+      .stats-grid { gap: 6px; }
+      .stat { padding: 12px 5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Divine AI home">
+        <span class="brand-mark">D</span><span>Divine AI</span>
+      </a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#past-questions">Past Questions</a>
+        <a class="optional" href="#admission-news">Admission News</a>
+      </div>
+      <a class="btn btn-nav" href="#login">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">✦ Your study partner</span>
+          <h1>Study Smart,<br>Not Hard</h1>
+          <p>Prepare for your next exam with past questions, clear explanations, and study progress that keeps you motivated.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#past-questions">Start Studying <span aria-hidden="true">→</span></a>
+            <a class="btn btn-light" href="#admission-news">Latest Admission News</a>
+          </div>
+        </div>
+        <div class="hero-badge" aria-label="More than 1000 past questions and an AI tutor">
+          <div class="badge-icon" aria-hidden="true">📚 ✨</div>
+          <span class="badge-number">1000+</span>
+          <span class="badge-label">Past Questions + AI Tutor</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="past-questions">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Practice Past Questions</h2>
+          <p>Choose an exam, subject, and year to find questions. Check your answer, then ask the AI tutor for a simple explanation.</p>
+        </div>
+        <div class="card filter-card">
+          <div class="filters">
+            <div>
+              <label for="exam-filter">Exam</label>
+              <select id="exam-filter">
+                <option value="JAMB">JAMB</option><option value="WAEC">WAEC</option><option value="NECO">NECO</option>
+              </select>
+            </div>
+            <div>
+              <label for="subject-filter">Subject</label>
+              <select id="subject-filter"></select>
+            </div>
+            <div>
+              <label for="year-filter">Year</label>
+              <select id="year-filter"></select>
+            </div>
+            <button class="btn btn-primary" id="find-questions" type="button">Find Questions</button>
+          </div>
+        </div>
+        <div class="question-list" id="question-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="admission-news">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Latest Admission News</h2>
+          <p>Search the web for updates from exam bodies and Nigerian schools. News links open Google Search in a new tab.</p>
+        </div>
+        <div class="news-tools">
+          <form class="search-row" id="google-search-form">
+            <input id="google-search-input" type="search" placeholder="Search a school, exam, or admission topic" aria-label="Search Google">
+            <button class="btn btn-primary" type="submit">Search</button>
+          </form>
+          <button class="btn btn-outline" id="google-news-button" type="button">View on Google News</button>
+        </div>
+        <div class="news-grid" id="news-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="admin">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Question Bank Admin</h2>
+          <p>Add a question to this browser’s question bank. For a shared, production-ready bank, connect this form to a secure database and admin account.</p>
+        </div>
+        <div class="card form-card">
+          <form class="admin-form" id="admin-form">
+            <div class="form-grid">
+              <div><label for="admin-exam">Exam</label><select id="admin-exam"></select></div>
+              <div><label for="admin-subject">Subject</label><select id="admin-subject"></select></div>
+              <div><label for="admin-year">Year</label><select id="admin-year"></select></div>
+              <div class="full"><label for="admin-question">Question</label><textarea id="admin-question" required placeholder="Enter the question"></textarea></div>
+              <div><label for="option-a">Option A</label><input id="option-a" required></div>
+              <div><label for="option-b">Option B</label><input id="option-b" required></div>
+              <div><label for="option-c">Option C</label><input id="option-c" required></div>
+              <div><label for="option-d">Option D</label><input id="option-d" required></div>
+              <div><label for="admin-answer">Correct answer</label><select id="admin-answer"><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+              <div class="full"><label for="admin-explanation">Explanation (optional)</label><textarea id="admin-explanation" placeholder="A short explanation for students"></textarea></div>
+            </div>
+            <div><button class="btn btn-primary" type="submit">Add Question</button><span class="helper" id="admin-message" role="status"></span></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="login">
+      <div class="container login-wrap">
+        <div class="section-heading">
+          <h2>Your Study Dashboard</h2>
+          <p>Sign in to see your saved demo progress on this device.</p>
+        </div>
+        <div class="card login-card">
+          <div id="login-panel">
+            <form id="login-form">
+              <h3>Login / Sign Up</h3>
+              <div><label for="email">Email</label><input type="email" id="email" autocomplete="email" required placeholder="you@example.com"></div>
+              <div><label for="password">Password</label><input type="password" id="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters"></div>
+              <button class="btn btn-primary" type="submit">Continue with Email</button>
+              <div class="divider">or</div>
+              <button class="btn btn-light" id="google-login" type="button">Continue with Google</button>
+              <p class="notice">Demo only: passwords are not stored and this form does not authenticate accounts. Google sign-in needs OAuth setup.</p>
+            </form>
+          </div>
+          <div id="dashboard" hidden>
+            <h3 id="welcome-heading">Welcome!</h3>
+            <p class="helper">Your study progress is saved in this browser.</p>
+            <div class="stats-grid">
+              <div class="stat"><strong id="score-value">0</strong><span>Score</span></div>
+              <div class="stat"><strong id="streak-value">1</strong><span>Day streak</span></div>
+              <div class="stat"><strong id="aura-value">0</strong><span>Aura points</span></div>
+            </div>
+            <button class="btn btn-outline btn-small" id="logout-button" type="button">Log out</button>
+          </div>
+          <p class="welcome" id="login-message" role="status" hidden></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Divine AI · Helping Nigerian students study smarter.</footer>
+
+  <script>
+    // Gemini API keys in browser code can be copied by visitors. Use a server-side
+    // proxy and keep the key secret for any public or production deployment.
+    const GEMINI_API_KEY = "PASTE_YOUR_GEMINI_API_KEY_HERE";
+    const GEMINI_MODEL = "gemini-1.5-flash";
+
+    const EXAMS = ["JAMB", "WAEC", "NECO"];
+    const SUBJECTS = ["English", "Mathematics", "Physics", "Chemistry", "Biology", "Government", "Economics"];
+    const YEARS = Array.from({ length: 12 }, (_, i) => 2015 + i);
+    const STORAGE = {
+      questions: "divineAI.questions.v1",
+      progress: "divineAI.progress.v1",
+      user: "divineAI.user.v1"
+    };
+
+    // These are illustrative practice questions, not a complete or verified archive
+    // of official exam papers. Add your own questions in the admin form.
+    const starterQuestions = [
+      { id: "sample-1", exam: "JAMB", subject: "Mathematics", year: 2024, text: "If 3x + 5 = 20, find the value of x.", options: { A: "3", B: "5", C: "7", D: "15" }, answer: "B", explanation: "Subtract 5 from both sides: 3x = 15. Divide both sides by 3, so x = 5." },
+      { id: "sample-2", exam: "WAEC", subject: "Physics", year: 2023, text: "Which SI unit is used to measure electric current?", options: { A: "Volt", B: "Ohm", C: "Ampere", D: "Watt" }, answer: "C", explanation: "Electric current is measured in amperes (A). Volt measures potential difference, ohm measures resistance, and watt measures power." },
+      { id: "sample-3", exam: "NECO", subject: "Chemistry", year: 2022, text: "What is the chemical symbol for sodium?", options: { A: "S", B: "So", C: "Na", D: "N" }, answer: "C", explanation: "Sodium’s symbol is Na, from the Latin name natrium." },
+      { id: "sample-4", exam: "JAMB", subject: "Biology", year: 2021, text: "Which cell organelle is mainly responsible for photosynthesis in plants?", options: { A: "Nucleus", B: "Chloroplast", C: "Ribosome", D: "Vacuole" }, answer: "B", explanation: "Chloroplasts contain chlorophyll, which captures light energy used in photosynthesis." },
+      { id: "sample-5", exam: "WAEC", subject: "English", year: 2020, text: "Choose the word nearest in meaning to “rapid”.", options: { A: "Swift", B: "Careful", C: "Quiet", D: "Late" }, answer: "A", explanation: "Rapid means happening quickly. Swift has the same meaning." },
+      { id: "sample-6", exam: "NECO", subject: "Government", year: 2019, text: "The principle of separation of powers is commonly associated with which political thinker?", options: { A: "Karl Marx", B: "Montesquieu", C: "John Locke", D: "Thomas Hobbes" }, answer: "B", explanation: "Montesquieu is widely associated with the separation of government powers into legislative, executive, and judicial branches." },
+      { id: "sample-7", exam: "JAMB", subject: "Economics", year: 2018, text: "What is the opportunity cost of a choice?", options: { A: "The money already spent", B: "The next best alternative forgone", C: "The total cost of production", D: "The market price" }, answer: "B", explanation: "Opportunity cost is the value of the next best option you give up when making a choice." }
+    ];
+
+    function readJSON(key, fallback) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return value ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+    let questions = readJSON(STORAGE.questions, starterQuestions);
+    let progress = readJSON(STORAGE.progress, { score: 0, streak: 1, aura: 0, answered: [] });
+    let signedInUser = readJSON(STORAGE.user, null);
+
+    const el = (id) => document.getElementById(id);
+    function fillSelect(select, values, firstLabel) {
+      select.innerHTML = "";
+      if (firstLabel) select.add(new Option(firstLabel, ""));
+      values.forEach((value) => select.add(new Option(value, value)));
+    }
+    fillSelect(el("subject-filter"), SUBJECTS);
+    fillSelect(el("year-filter"), YEARS);
+    fillSelect(el("admin-exam"), EXAMS);
+    fillSelect(el("admin-subject"), SUBJECTS);
+    fillSelect(el("admin-year"), YEARS);
+
+    function persistQuestions() { localStorage.setItem(STORAGE.questions, JSON.stringify(questions)); }
+    function persistProgress() { localStorage.setItem(STORAGE.progress, JSON.stringify(progress)); }
+    function googleURL(query, news = false) {
+      return news
+        ? "https://news.google.com/search?q=" + encodeURIComponent(query)
+        : "https://www.google.com/search?q=" + encodeURIComponent(query);
+    }
+    function openGoogle(query, news = false) {
+      window.open(googleURL(query, news), "_blank", "noopener,noreferrer");
+    }
+
+    const newsTopics = [
+      ["JAMB", "JAMB registration, examination dates, and official announcements."],
+      ["WAEC", "WAEC examination timetables, results, and candidate updates."],
+      ["NECO", "NECO registration, examination schedules, and results."],
+      ["Post-UTME", "Post-UTME screening forms, dates, and university requirements."],
+      ["Admission List", "Recent Nigerian university admission list announcements."],
+      ["University Admissions", "Admission updates and application information from Nigerian universities."]
+    ];
+    const newsGrid = el("news-grid");
+    newsTopics.forEach(([topic, summary]) => {
+      const card = document.createElement("article");
+      card.className = "card news-card";
+      card.tabIndex = 0;
+      card.setAttribute("role", "link");
+      card.setAttribute("aria-label", "Search Google for " + topic + " news");
+      card.innerHTML = '<span class="tag">Admission update</span><h3></h3><span class="news-date"></span><p></p><a class="text-link" target="_blank" rel="noopener noreferrer">Read More →</a>';
+      card.querySelector("h3").textContent = topic + " News";
+      card.querySelector(".news-date").textContent = "Search for the latest updates";
+      card.querySelector("p").textContent = summary;
+      card.querySelector("a").href = googleURL(topic + " admission news Nigeria");
+      card.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
+        openGoogle(topic + " admission news Nigeria");
+      });
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openGoogle(topic + " admission news Nigeria");
+        }
+      });
+      newsGrid.appendChild(card);
+    });
+
+    el("google-search-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const query = el("google-search-input").value.trim();
+      if (query) openGoogle(query);
+    });
+    el("google-news-button").addEventListener("click", () => {
+      const query = el("google-search-input").value.trim() || "Nigerian university admission news";
+      openGoogle(query, true);
+    });
+
+    function renderQuestions() {
+      const exam = el("exam-filter").value;
+      const subject = el("subject-filter").value;
+      const year = el("year-filter").value;
+      const matches = questions.filter((q) =>
+        q.exam === exam && q.subject === subject && (!year || String(q.year) === year)
+      );
+      const list = el("question-list");
+      list.replaceChildren();
+
+      if (!matches.length) {
+        const empty = document.createElement("div");
+        empty.className = "card empty-state";
+        empty.textContent = "No questions found for this selection yet. Try another year or add a question using the admin form below.";
+        list.appendChild(empty);
+        return;
+      }
+
+      matches.forEach((q) => {
+        const card = document.createElement("article");
+        card.className = "card question-card";
+        card.innerHTML = '<div class="question-meta"><span class="tag"></span><span class="tag"></span><span class="tag"></span></div><p class="question-text"></p><div class="options"></div><div class="question-actions"><button class="btn btn-primary btn-small check-answer" type="button">Check Answer</button><button class="btn btn-outline btn-small ask-ai" type="button">Ask AI to Explain</button></div><div class="feedback" hidden aria-live="polite"></div><div class="ai-result" hidden aria-live="polite"></div>';
+        const tags = card.querySelectorAll(".tag");
+        tags[0].textContent = q.exam; tags[1].textContent = q.subject; tags[2].textContent = String(q.year);
+        card.querySelector(".question-text").textContent = q.text;
+        const options = card.querySelector(".options");
+        Object.entries(q.options).forEach(([letter, text]) => {
+          const label = document.createElement("label");
+          label.className = "option";
+          const radio = document.createElement("input");
+          radio.type = "radio"; radio.name = "answer-" + q.id; radio.value = letter;
+          const span = document.createElement("span");
+          span.textContent = letter + ". " + text;
+          label.append(radio, span);
+          options.appendChild(label);
+        });
+
+        const feedback = card.querySelector(".feedback");
+        card.querySelector(".check-answer").addEventListener("click", () => {
+          const selected = card.querySelector('input[type="radio"]:checked');
+          if (!selected) {
+            feedback.hidden = false; feedback.className = "feedback incorrect";
+            feedback.textContent = "Choose an option first.";
+            return;
+          }
+          const isCorrect = selected.value === q.answer;
+          feedback.hidden = false;
+          feedback.className = "feedback " + (isCorrect ? "correct" : "incorrect");
+          feedback.textContent = (isCorrect ? "Correct! " : "Not quite. ") +
+            "Answer: " + q.answer + ". " + (q.explanation || "");
+          const answerKey = q.id + ":" + selected.value;
+          if (isCorrect && !progress.answered.includes(q.id)) {
+            progress.score += 1;
+            progress.aura += 10;
+            progress.answered.push(q.id);
+            persistProgress();
+            updateDashboard();
+          }
+        });
+
+        card.querySelector(".ask-ai").addEventListener("click", async (event) => {
+          const button = event.currentTarget;
+          const result = card.querySelector(".ai-result");
+          button.disabled = true;
+          result.hidden = false;
+          result.textContent = "The AI tutor is preparing your explanation…";
+          const explanation = await explainWithGemini(q);
+          result.textContent = explanation;
+          button.disabled = false;
+        });
+        list.appendChild(card);
+      });
+    }
+
+    async function explainWithGemini(question) {
+      if (!GEMINI_API_KEY || GEMINI_API_KEY === "PASTE_YOUR_GEMINI_API_KEY_HERE") {
+        return "Add your Gemini API key in the script to enable AI explanations. For safety, do not publish a real key in a public HTML file; use a server-side API proxy.\\n\\nPractice question: Try changing one detail in this question and solve it again.";
+      }
+      const prompt = [
+        "You are a friendly tutor helping a Nigerian student prepare for an exam.",
+        "Explain in simple English, step by step, why the correct answer is right.",
+        "Then give exactly one similar practice question. Do not reveal the practice answer unless asked.",
+        "Exam: " + question.exam + "; subject: " + question.subject + "; year: " + question.year,
+        "Question: " + question.text,
+        "Options: " + Object.entries(question.options).map(([k, v]) => k + ") " + v).join("; "),
+        "Correct answer: " + question.answer + ") " + question.options[question.answer],
+        "Provided explanation: " + (question.explanation || "None")
+      ].join("\\n");
+      try {
+        const response = await fetch(
+          "https://generativelanguage.googleapis.com/v1beta/models/" + GEMINI_MODEL + ":generateContent?key=" + encodeURIComponent(GEMINI_API_KEY),
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          }
+        );
+        if (!response.ok) throw new Error("Gemini request failed (" + response.status + ").");
+        const data = await response.json();
+        return data.candidates?.[0]?.content?.parts?.map((part) => part.text).join("\\n") ||
+          "The tutor did not return an explanation. Please try again.";
+      } catch (error) {
+        return "Could not reach the AI tutor: " + error.message + " Check your API key and network connection.";
+      }
+    }
+
+    el("find-questions").addEventListener("click", renderQuestions);
+    [el("exam-filter"), el("subject-filter"), el("year-filter")].forEach((select) => {
+      select.addEventListener("change", renderQuestions);
+    });
+
+    el("admin-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const question = {
+        id: "custom-" + Date.now(),
+        exam: el("admin-exam").value,
+        subject: el("admin-subject").value,
+        year: Number(el("admin-year").value),
+        text: el("admin-question").value.trim(),
+        options: {
+          A: el("option-a").value.trim(), B: el("option-b").value.trim(),
+          C: el("option-c").value.trim(), D: el("option-d").value.trim()
+        },
+        answer: el("admin-answer").value,
+        explanation: el("admin-explanation").value.trim()
+      };
+      questions.push(question);
+      persistQuestions();
+      el("admin-message").textContent = " Question added to this browser’s question bank.";
+      el("admin-form").reset();
+      el("exam-filter").value = question.exam;
+      el("subject-filter").value = question.subject;
+      el("year-filter").value = String(question.year);
+      renderQuestions();
+    });
+
+    function updateDashboard() {
+      el("score-value").textContent = progress.score || 0;
+      el("streak-value").textContent = progress.streak || 1;
+      el("aura-value").textContent = progress.aura || 0;
+      el("login-panel").hidden = Boolean(signedInUser);
+      el("dashboard").hidden = !signedInUser;
+      if (signedInUser) {
+        el("welcome-heading").textContent = "Welcome, " + signedInUser.name + "!";
+      }
+    }
+    el("login-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = el("email").value.trim();
+      const name = email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase()) || "Student";
+      signedInUser = { email, name };
+      localStorage.setItem(STORAGE.user, JSON.stringify(signedInUser));
+      el("password").value = ""; // Never retain the password in local storage.
+      updateDashboard();
+    });
+    el("google-login").addEventListener("click", () => {
+      alert("Google sign-in is a demo placeholder. Configure Google OAuth and a secure authentication flow to enable real sign-in.");
+    });
+    el("logout-button").addEventListener("click", () => {
+      signedInUser = null;
+      localStorage.removeItem(STORAGE.user);
+      updateDashboard();
+    });
+
+    renderQuestions();
+    updateDashboard();
+  </script>
+</body>
+</html>
